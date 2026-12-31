@@ -42,6 +42,25 @@ Results files:
 - `unsga3-extropic.bench-kit-v1.1.jit.json`
 - `unsga3-extropic.bench-kit-v1.1.jit_parallel.json`
 
+## Caveats
+
+- One session, a single run per port, on a shared self-hosted machine,
+  so other CI can add noise. That is the limiter.
+- The ports ran one after another in one session. `PROTOCOL.md` calls
+  for interleaved runs, so treat these numbers as a first reading.
+- Every Python backend (`loop`, `tiled`, `jit`, and `jit_parallel`)
+  times the public `nondominated_mask`, which returns front 0 only.
+  Those timings are not comparable to the full-rank sorts (C#, Bend,
+  Blood).
+- Blood's limiter field reads `unknown`.
+- Bend's toolchain is unpinned upstream (the version is recorded in the
+  file), and C# net10.0 shows a wide p25-p75 at n100.
+- Parity status for each port is in [PARITY.md](../../../PARITY.md).
+  From these results files: C# net10.0 and net8.0 each match 148 of 148
+  cases; Blood matches 148 of 148; Bend matches 147 of 148, with the
+  declared exception `nan_objectives`. Python matches 11 of 148 cases
+  exactly, with declared exceptions.
+
 ## n100 (`bench_m3_n100`)
 
 | Port | runs | median_ns | p25_ns | p75_ns |
@@ -50,10 +69,6 @@ Results files:
 | Blood | 12 | 74656 | 74106 | 75756 |
 | C# net10.0 | 12 | 657801.5 | 480013 | 1258373.5 |
 | C# net8.0 | 12 | 543192.5 | 523016 | 565794 |
-| Python loop | 12 | 2522448 | 2418940 | 2584828 |
-| Python tiled | 12 | 665052 | 639451 | 768810.75 |
-| Python jit | 12 | 14351.5 | 12476 | 17976.75 |
-| Python jit_parallel | 12 | 41353 | 31152.75 | 52003.5 |
 
 ## n1000 (`bench_m3_n1000`)
 
@@ -63,10 +78,6 @@ Results files:
 | Blood | 12 | 7321675 | 7272796 | 7403381 |
 | C# net10.0 | 12 | 13322848 | 11296987.75 | 18121899.75 |
 | C# net8.0 | 12 | 11669015.5 | 11092670.5 | 12436775.5 |
-| Python loop | 12 | 68512670 | 68102713 | 70781923 |
-| Python tiled | 12 | 57019380.5 | 56146586.75 | 57981056 |
-| Python jit | 12 | 233768.5 | 230368 | 258845 |
-| Python jit_parallel | 12 | 71455.5 | 56804.75 | 87856.5 |
 
 ## n5000 (`bench_m3_n5000`)
 
@@ -76,18 +87,20 @@ Results files:
 | Blood | 12 | 230098274 | 222526054 | 236666566 |
 | C# net10.0 | 12 | 324117333.5 | 321449646.5 | 329993541.25 |
 | C# net8.0 | 12 | 383248258 | 380487182.5 | 397533939.75 |
-| Python loop | 12 | 1314955502 | 1306850585.25 | 1332024334.25 |
-| Python tiled | 12 | 1306768423.5 | 1296971396.25 | 1316877594 |
-| Python jit | 12 | 2345434 | 2321582.75 | 2362436 |
-| Python jit_parallel | 12 | 341577 | 319074.75 | 393306 |
 
-## Caveats
+## Python (front-0 mask only; not comparable)
 
-- One session, a single run per port, on a shared self-hosted machine,
-  so other CI can add noise. That is the limiter.
-- Python `jit` and `jit_parallel` time the public `nondominated_mask`,
-  which per `PARITY.md` returns front 0 only, so they are NOT comparable
-  to full-rank sorts. `loop` is the Python headline.
-- Blood's limiter field reads `unknown`.
-- Bend's toolchain is unpinned upstream (the version is recorded in the
-  file), and C# net10.0 shows a wide p25-p75 at n100.
+| Input | Port | runs | median_ns | p25_ns | p75_ns |
+|---|---|---|---|---|---|
+| n100 | Python loop | 12 | 2522448 | 2418940 | 2584828 |
+| n100 | Python tiled | 12 | 665052 | 639451 | 768810.75 |
+| n100 | Python jit | 12 | 14351.5 | 12476 | 17976.75 |
+| n100 | Python jit_parallel | 12 | 41353 | 31152.75 | 52003.5 |
+| n1000 | Python loop | 12 | 68512670 | 68102713 | 70781923 |
+| n1000 | Python tiled | 12 | 57019380.5 | 56146586.75 | 57981056 |
+| n1000 | Python jit | 12 | 233768.5 | 230368 | 258845 |
+| n1000 | Python jit_parallel | 12 | 71455.5 | 56804.75 | 87856.5 |
+| n5000 | Python loop | 12 | 1314955502 | 1306850585.25 | 1332024334.25 |
+| n5000 | Python tiled | 12 | 1306768423.5 | 1296971396.25 | 1316877594 |
+| n5000 | Python jit | 12 | 2345434 | 2321582.75 | 2362436 |
+| n5000 | Python jit_parallel | 12 | 341577 | 319074.75 | 393306 |
