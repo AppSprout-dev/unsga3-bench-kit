@@ -1,0 +1,58 @@
+{
+  "port": "unsga3-csharp-net8.0",
+  "port_sha": "35ee0517f6e1df02da1dcc82bc83336dfa33d3ce",
+  "kit_tag": "bench-kit-v1.1",
+  "machine": {
+    "cpu": "AMD Ryzen 5 1600 Six-Core Processor",
+    "cores": 12,
+    "ram": "16354060 kB",
+    "os": "Ubuntu 26.04 LTS Linux 6.18.58.1-microsoft-standard-WSL2 x86_64"
+  },
+  "toolchain": {
+    "dotnet_sdk": "8.0.428",
+    "tfm": "net8.0",
+    "runtime": "8.0.34",
+    "configuration": "Release",
+    "harness": "Stopwatch",
+    "timing_source": "the reference machine; shared with other self-hosted CI jobs"
+  },
+  "cells": [
+    {
+      "fixture": "bench_m3_n100",
+      "runs": 12,
+      "median_ns": 543192.5,
+      "min_ns": 505640,
+      "max_ns": 635750,
+      "p25_ns": 523016,
+      "p75_ns": 565794,
+      "limiter": "shared self-hosted CI on the reference machine; Stopwatch around NonDominatedSort.Sort"
+    },
+    {
+      "fixture": "bench_m3_n1000",
+      "runs": 12,
+      "median_ns": 11669015.5,
+      "min_ns": 10465922,
+      "max_ns": 37110012,
+      "p25_ns": 11092670.5,
+      "p75_ns": 12436775.5,
+      "limiter": "shared self-hosted CI on the reference machine; Stopwatch around NonDominatedSort.Sort"
+    },
+    {
+      "fixture": "bench_m3_n5000",
+      "runs": 12,
+      "median_ns": 383248258,
+      "min_ns": 359086274,
+      "max_ns": 408913183,
+      "p25_ns": 380487182.5,
+      "p75_ns": 397533939.75,
+      "limiter": "shared self-hosted CI on the reference machine; Stopwatch around NonDominatedSort.Sort"
+    }
+  ],
+  "parity": {
+    "cases": 148,
+    "match": 148,
+    "mismatch": 0,
+    "pending": 0,
+    "exceptions": []
+  }
+}

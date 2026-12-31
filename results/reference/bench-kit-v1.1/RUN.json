@@ -1,0 +1,124 @@
+{
+  "kit": {
+    "tag": "bench-kit-v1.1",
+    "tag_object": "0c254c9b2277511f79f639b8d47d5f7cbf3ada2b",
+    "commit": "677b15b9d50d5a083277a5178518d5e4d932a285",
+    "manifest_sha256": "2fbc766514669a5d833c009947c3ee35c91bbd4f784635565b7f052b498bc191"
+  },
+  "ports": {
+    "csharp": {
+      "repo": "AppSprout-dev/Unsga3",
+      "sha": "35ee0517f6e1df02da1dcc82bc83336dfa33d3ce"
+    },
+    "bend": {
+      "repo": "AppSprout-dev/unsga3-bend",
+      "sha": "5ba5a864a6908d6f27b8ec0a6a04428d6238560d"
+    },
+    "extropic": {
+      "repo": "AppSprout-dev/unsga3-extropic",
+      "sha": "81492c7627ed6a9f7c52dc95086b702f826a02d0"
+    },
+    "blood": {
+      "repo": "AppSprout-dev/unsga3-blood",
+      "sha": "bd4205d3a0111d67c65ef11e3ce03d779da61333"
+    }
+  },
+  "ports_requested": "all",
+  "partial": false,
+  "toolchains": {
+    "dotnet_sdks": "8.0.428;10.0.405",
+    "bend": "bend 2.0.41",
+    "bend_pin": "2.0.41",
+    "bend_binary": "job-local pinned Bend 2.0.41",
+    "python": "3.12.16",
+    "pip_freeze_sha256": "9a5f03c8ec85d6a1ff5f8487eb7b1874e93c1532e7e98fa5b1206accbde3f514",
+    "blood": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+    "clang": "clang version 19.1.7 (/home/runner/work/llvm-project/llvm-project/clang cd708029e0b2869e80abe31ddb175f7c35361f90)"
+  },
+  "machine": {
+    "label": "the reference machine",
+    "cpu": "AMD Ryzen 5 1600 Six-Core Processor",
+    "cores": 12,
+    "ram": "16354060 kB",
+    "os": "Ubuntu 26.04 LTS Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+  },
+  "loadavg": {
+    "csharp": {
+      "before": {
+        "loadavg": [
+          2.71,
+          4.65,
+          10.12
+        ],
+        "utc": "2026-12-31T22:18:48Z"
+      },
+      "after": {
+        "loadavg": [
+          2.61,
+          4.41,
+          9.84
+        ],
+        "utc": "2026-12-31T22:19:21Z"
+      }
+    },
+    "bend": {
+      "before": {
+        "loadavg": [
+          2.61,
+          4.41,
+          9.84
+        ],
+        "utc": "2026-12-31T22:19:21Z"
+      },
+      "after": {
+        "loadavg": [
+          6.2,
+          5.0,
+          9.75
+        ],
+        "utc": "2026-12-31T22:20:13Z"
+      }
+    },
+    "extropic": {
+      "before": {
+        "loadavg": [
+          6.2,
+          5.0,
+          9.75
+        ],
+        "utc": "2026-12-31T22:20:13Z"
+      },
+      "after": {
+        "loadavg": [
+          2.13,
+          3.5,
+          8.25
+        ],
+        "utc": "2026-12-31T22:23:27Z"
+      }
+    },
+    "blood": {
+      "before": {
+        "loadavg": [
+          2.13,
+          3.5,
+          8.25
+        ],
+        "utc": "2026-12-31T22:23:27Z"
+      },
+      "after": {
+        "loadavg": [
+          1.65,
+          3.22,
+          7.98
+        ],
+        "utc": "2026-12-31T22:24:01Z"
+      }
+    }
+  },
+  "run_id": "53047257429",
+  "started_utc": "2026-12-31T22:17:58Z",
+  "finished_utc": "2026-12-31T22:24:01Z",
+  "notes": "The reference machine is shared with other self-hosted CI jobs, which is the limiter, so timings carry that noise. Ports ran sequentially in one job so every number comes from the same machine in the same session."
+}
