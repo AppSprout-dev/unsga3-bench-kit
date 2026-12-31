@@ -88,7 +88,12 @@ Results files:
 | C# net10.0 | 12 | 324117333.5 | 321449646.5 | 329993541.25 |
 | C# net8.0 | 12 | 383248258 | 380487182.5 | 397533939.75 |
 
-## Python (front-0 mask only; not comparable)
+## Extropic port (Python; front-0 mask; CPU stand-in)
+
+This port is the Extropic research track. It targets thermodynamic
+sampling hardware, so these CPU numbers are a stand-in until that
+hardware is available, and they are not a speed comparison with the
+full-rank ports.
 
 | Input | Port | runs | median_ns | p25_ns | p75_ns |
 |---|---|---|---|---|---|
