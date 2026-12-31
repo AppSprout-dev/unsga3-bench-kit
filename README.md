@@ -13,7 +13,7 @@ contain any port's implementation.
 | `nds/v1/cases/` | 148 sorting fixtures (13 named, 135 seeded) |
 | `nds/v1/bench/` | 3 timing inputs |
 | `nds/v1/golden_from_csharp_tests/` | 4 partial goldens taken from C# unit tests |
-| `nds/v1/golden_csharp/` | Full C# outputs, pending from the Unsga3 C# owner |
+| `nds/v1/golden_csharp/` | Full C# `NonDominatedSort.Sort` outputs for all 148 cases |
 | `nds/v1/FORMAT.md` | Fixture format and golden JSON schema |
 | `MANIFEST.sha256` | SHA-256 of every data file, sorted by path |
 | `PROTOCOL.md` | Timing protocol |
