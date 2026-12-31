@@ -36,11 +36,18 @@ never silent.
 - Objectives and constraint values are Bend `F32`, not IEEE-754 binary64.
   See `src/individual.bend` (`f: List<&2, F32>`, `cv: F32`) and
   `src/non_dominated_sort.bend` (`compare_pareto` uses `F32.is_lt`).
+  Near-ties below F32 precision can merge fronts.
 - Unequal-length objective vectors are treated as mutual non-domination.
   C# `ComparePareto` throws `ArgumentException` when lengths differ
   (`src/Unsga3/Core/NonDominatedSort.cs`). Bend returns `0` and documents the
   rule in `src/non_dominated_sort.bend` (`compare_pareto.go`) and
   `src/nds_unequal.bend`.
+- NaN handling differs from C#. C# `ComparePareto` orders a NaN coordinate
+  strictly worse than any non-NaN value. Bend `compare_pareto` in
+  `src/non_dominated_sort.bend` uses `F32.is_lt`: a NaN comparison is false,
+  so NaN rows end up mutually non-dominated. The kit names the affected
+  fixture `nan_objectives`. `nan_cv` stores NaN in the constraint-violation
+  column, not in the objective rows.
 
 The v1 fixtures give every point in a file the same objective count `m`, so
 the unequal-length rule is not exercised by these cases. The F32 width still
@@ -69,11 +76,13 @@ is still a failure.
 ### Bend
 
 - Order within a front comes from a mid-split peel. For Bend, compare fronts
-  as sets. Within-front order is not part of Bend parity.
+  as sets. Within-front order is not part of Bend parity. This is the
+  set-front comparison mode above, not an exception.
 - NaN is compared through F32 less-than, so NaN rows come out mutually
-  non-dominated. The NaN fixtures are a documented Bend exception.
-- Near-ties below F32 precision can merge fronts. This is a known precision
-  limit.
+  non-dominated. This is the Bend NaN exception above. The affected fixture
+  is `nan_objectives`.
+- Near-ties below F32 precision can merge fronts. This is the F32-width
+  exception above.
 - Constraint domination matches the C# reference. This is not an exception.
 
 ### Extropic (Python)
