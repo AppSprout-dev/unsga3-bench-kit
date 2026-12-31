@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AppSprout-dev/unsga3-bench-kit/schema/results.schema.json",
+  "title": "U-NSGA-III bench kit results",
+  "description": "One JSON file per port per run. kit_check.py enforces these rules without a third-party validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "port",
+    "port_sha",
+    "kit_tag",
+    "machine",
+    "toolchain",
+    "cells",
+    "parity"
+  ],
+  "properties": {
+    "port": {
+      "type": "string",
+      "minLength": 1
+    },
+    "port_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "kit_tag": {
+      "type": "string",
+      "minLength": 1
+    },
+    "machine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cpu", "cores", "ram", "os"],
+      "properties": {
+        "cpu": { "type": "string", "minLength": 1 },
+        "cores": {
+          "oneOf": [
+            { "type": "integer", "minimum": 1 },
+            { "type": "string", "const": "unknown" }
+          ]
+        },
+        "ram": { "type": "string", "minLength": 1 },
+        "os": { "type": "string", "minLength": 1 }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "cells": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/cell" }
+    },
+    "parity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cases", "match", "mismatch", "pending", "exceptions"],
+      "properties": {
+        "cases": { "type": "integer", "minimum": 0 },
+        "match": { "type": "integer", "minimum": 0 },
+        "mismatch": { "type": "integer", "minimum": 0 },
+        "pending": { "type": "integer", "minimum": 0 },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["case", "reason"],
+            "properties": {
+              "case": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "measured_or_unknown_number": {
+      "oneOf": [
+        { "type": "number" },
+        { "type": "string", "const": "unknown" }
+      ]
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixture", "runs", "median_ns", "limiter"],
+      "properties": {
+        "fixture": { "type": "string", "minLength": 1 },
+        "runs": {
+          "oneOf": [
+            { "type": "integer", "minimum": 12 },
+            { "type": "string", "const": "unknown" }
+          ]
+        },
+        "median_ns": { "$ref": "#/$defs/measured_or_unknown_number" },
+        "min_ns": { "$ref": "#/$defs/measured_or_unknown_number" },
+        "max_ns": { "$ref": "#/$defs/measured_or_unknown_number" },
+        "p25_ns": { "$ref": "#/$defs/measured_or_unknown_number" },
+        "p75_ns": { "$ref": "#/$defs/measured_or_unknown_number" },
+        "limiter": { "type": "string", "minLength": 1 }
+      },
+      "anyOf": [
+        { "required": ["p25_ns", "p75_ns"] },
+        { "required": ["min_ns", "max_ns"] }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "port": "example-port",
+  "port_sha": "0000000000000000000000000000000000000000",
+  "kit_tag": "bench-kit-v1",
+  "machine": {
+    "cpu": "unknown",
+    "cores": "unknown",
+    "ram": "unknown",
+    "os": "unknown"
+  },
+  "toolchain": {
+    "compiler": "unknown",
+    "backend": "unknown"
+  },
+  "cells": [
+    {
+      "fixture": "bench_m3_n100",
+      "runs": "unknown",
+      "median_ns": "unknown",
+      "min_ns": "unknown",
+      "max_ns": "unknown",
+      "p25_ns": "unknown",
+      "p75_ns": "unknown",
+      "limiter": "unknown"
+    }
+  ],
+  "parity": {
+    "cases": 148,
+    "match": 0,
+    "mismatch": 0,
+    "pending": 148,
+    "exceptions": []
+  }
+}
