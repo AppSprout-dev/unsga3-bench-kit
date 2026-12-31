@@ -1,0 +1,62 @@
+{
+  "port": "unsga3-bend",
+  "port_sha": "5ba5a864a6908d6f27b8ec0a6a04428d6238560d",
+  "kit_tag": "bench-kit-v1.1",
+  "machine": {
+    "cpu": "AMD Ryzen 5 1600 Six-Core Processor",
+    "cores": 12,
+    "ram": "16354060 kB",
+    "os": "Ubuntu 26.04 LTS Linux 6.18.58.1-microsoft-standard-WSL2 x86_64"
+  },
+  "toolchain": {
+    "bend": "bend 2.0.41",
+    "clang": "clang version 19.1.7 (/home/runner/work/llvm-project/llvm-project/clang cd708029e0b2869e80abe31ddb175f7c35361f90)",
+    "backend": "native bend -o bench/out/nds_kit",
+    "python": "3.12.16",
+    "timing_source": "the reference machine; shared with other self-hosted CI jobs"
+  },
+  "cells": [
+    {
+      "fixture": "bench_m3_n100",
+      "runs": 12,
+      "median_ns": 1457914.5,
+      "min_ns": 1136490,
+      "max_ns": 2416190,
+      "p25_ns": 1384933.75,
+      "p75_ns": 1692358.5,
+      "limiter": "native Bend NDS.sort after fixture load; CLOCK_MONOTONIC ns"
+    },
+    {
+      "fixture": "bench_m3_n1000",
+      "runs": 12,
+      "median_ns": 65575906.5,
+      "min_ns": 56700458,
+      "max_ns": 81039073,
+      "p25_ns": 62797762.5,
+      "p75_ns": 69872119.75,
+      "limiter": "native Bend NDS.sort after fixture load; CLOCK_MONOTONIC ns"
+    },
+    {
+      "fixture": "bench_m3_n5000",
+      "runs": 12,
+      "median_ns": 2248389961.0,
+      "min_ns": 1534905794,
+      "max_ns": 2428761186,
+      "p25_ns": 2001250537.0,
+      "p75_ns": 2362394455.75,
+      "limiter": "native Bend NDS.sort after fixture load; CLOCK_MONOTONIC ns"
+    }
+  ],
+  "parity": {
+    "cases": 148,
+    "match": 147,
+    "mismatch": 1,
+    "pending": 0,
+    "exceptions": [
+      {
+        "case": "nan_objectives",
+        "reason": "NaN compared through F32.is_lt; C# orders NaN worse than finite"
+      }
+    ]
+  }
+}

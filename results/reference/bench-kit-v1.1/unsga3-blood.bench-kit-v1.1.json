@@ -1,0 +1,55 @@
+{
+  "port": "blood",
+  "port_sha": "bd4205d3a0111d67c65ef11e3ce03d779da61333",
+  "kit_tag": "bench-kit-v1.1",
+  "machine": {
+    "cpu": "AMD Ryzen 5 1600 Six-Core Processor",
+    "cores": 12,
+    "ram": "16354060 kB",
+    "os": "Ubuntu 26.04 LTS Linux 6.18.58.1-microsoft-standard-WSL2 x86_64"
+  },
+  "toolchain": {
+    "blood": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+    "build": "blood build",
+    "timing_source": "the reference machine; shared with other self-hosted CI jobs"
+  },
+  "cells": [
+    {
+      "fixture": "bench_m3_n100",
+      "runs": 12,
+      "median_ns": 74656,
+      "min_ns": 73806,
+      "max_ns": 140411,
+      "p25_ns": 74106,
+      "p75_ns": 75756,
+      "limiter": "unknown"
+    },
+    {
+      "fixture": "bench_m3_n1000",
+      "runs": 12,
+      "median_ns": 7321675,
+      "min_ns": 7191265,
+      "max_ns": 7445485,
+      "p25_ns": 7272796,
+      "p75_ns": 7403381,
+      "limiter": "unknown"
+    },
+    {
+      "fixture": "bench_m3_n5000",
+      "runs": 12,
+      "median_ns": 230098274,
+      "min_ns": 219664154,
+      "max_ns": 241496370,
+      "p25_ns": 222526054,
+      "p75_ns": 236666566,
+      "limiter": "unknown"
+    }
+  ],
+  "parity": {
+    "cases": 148,
+    "match": 148,
+    "mismatch": 0,
+    "pending": 0,
+    "exceptions": []
+  }
+}
