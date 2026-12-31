@@ -12,6 +12,19 @@ A port compares its front index lists with:
 
 There is no float tolerance on the outputs. Fronts are integer index lists.
 
+## Comparison modes
+
+The default comparison is **ordered-front**: same fronts, same 0-based
+indices, same C# `Sort` order. A port that uses **set-front** comparison
+matches a front when the index sets are equal. Order within a front is then
+outside that port's parity claim.
+
+- Ordered-front: C# (the reference), Blood, and Extropic (Python).
+- Set-front: Bend. Within-front order is not part of Bend parity.
+
+A port uses ordered-front comparison unless this file names set-front for
+that port.
+
 ## Known documented exceptions
 
 These differences were read from the port sources. A port may declare an
@@ -45,6 +58,36 @@ applies to every case.
   (`<=` / `<` with the slack): a NaN comparison is false, so a NaN row does
   not dominate a finite row and a finite row does not dominate a NaN row.
   See `src/unsga3_extropic/kernels/nondominated.py`.
+
+## Per-port notes
+
+These notes were reported by each port's maintainer. They state what that
+port's parity claim does and does not cover. They do not replace the
+documented exceptions above. A mismatch that is not a documented exception
+is still a failure.
+
+### Bend
+
+- Order within a front comes from a mid-split peel. For Bend, compare fronts
+  as sets. Within-front order is not part of Bend parity.
+- NaN is compared through F32 less-than, so NaN rows come out mutually
+  non-dominated. The NaN fixtures are a documented Bend exception.
+- Near-ties below F32 precision can merge fronts. This is a known precision
+  limit.
+- Constraint domination matches the C# reference. This is not an exception.
+
+### Extropic (Python)
+
+- The public `nondominated_mask` returns only front 0, on every backend.
+  Full ranks come only from the NumPy classical path. Parity for the Numba
+  and CUDA backends covers front 0 only.
+- A NaN row never dominates and is never dominated, so it always lands on
+  front 0.
+- Duplicate rows both stay on front 0. The archive dedupes later. Parity
+  compares the raw mask and ranks, not the archive.
+- The finite M=2 loop backend uses an O(n log n) sweep. Its M=2 timings are
+  not comparable to M=3 timings and must be reported separately.
+- The minimize flag defaults to True.
 
 ## Declaring an exception
 
